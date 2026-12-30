@@ -45,6 +45,6 @@ ${mensaje==null?"":"<div class='alert alert-success' role='status'>"+mensaje+"</
 <div class="field"><label class="form-label" for="newpass">Contraseña</label><input id="newpass" type="password" name="password" class="form-control" placeholder="Crea una contraseña" autocomplete="new-password" minlength="8" required><button type="button" class="toggle" onclick="togglePass('newpass',this)">Mostrar</button></div>
 <div class="register-note">Tu cuenta se creará con perfil de cliente.</div><button class="submit w-100" type="submit">Crear mi cuenta</button></form></div>
 </div></section></main></div>
-${demoMode?"":"<script src='https://www.google.com/recaptcha/api.js' async defer></script>"}
+<% if (!demoMode) { %><script src="https://www.google.com/recaptcha/api.js" async defer></script><% } %>
 <script>function showTab(tab){let l=tab==='login';document.getElementById('login-panel').classList.toggle('hidden',!l);document.getElementById('register-panel').classList.toggle('hidden',l);document.getElementById('tab-login').classList.toggle('active',l);document.getElementById('tab-register').classList.toggle('active',!l)}function togglePass(id,b){let f=document.getElementById(id),v=f.type==='password';f.type=v?'text':'password';b.textContent=v?'Ocultar':'Mostrar'}</script>
 </body></html>
