@@ -34,7 +34,7 @@ ${mensaje==null?"":"<div class='alert alert-success' role='status'>"+mensaje+"</
 <div id="login-panel" class="${activeTab.equals("register")?"hidden":""}"><form method="post" action="login" autocomplete="on">
 <div class="field"><label for="username" class="form-label">Usuario</label><input id="username" type="text" name="username" class="form-control" placeholder="Escribe tu usuario" autocomplete="username" required></div>
 <div class="field"><label for="password" class="form-label">Contraseña</label><input id="password" type="password" name="password" class="form-control" placeholder="Escribe tu contraseña" autocomplete="current-password" required><button type="button" class="toggle" onclick="togglePass('password',this)">Mostrar</button></div>
-${demoMode?"":"<div class='captcha'><div class='g-recaptcha' data-sitekey='"+(System.getenv().getOrDefault("RECAPTCHA_SITE_KEY",""))+"'></div></div>"}
+<% if (!demoMode) { %><div class="captcha"><div class="g-recaptcha" data-sitekey="<%= System.getenv().getOrDefault("RECAPTCHA_SITE_KEY", "") %>"></div></div><% } %>
 <button class="submit w-100" type="submit">Entrar a mi cuenta →</button></form><p class="hint">Tu sesión está protegida. No compartas tus credenciales.</p></div>
 <div id="register-panel" class="${activeTab.equals("register")?"":"hidden"}"><form method="post" action="register" autocomplete="on">
 <div class="field"><label class="form-label" for="nombre">Nombre completo</label><input id="nombre" type="text" name="nombre" class="form-control" placeholder="Tu nombre y apellido" required></div>
