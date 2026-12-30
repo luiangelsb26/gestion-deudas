@@ -4,6 +4,7 @@ WORKDIR /app
 COPY gestion_deuda_source.zip /tmp/gestion_deuda_source.zip
 RUN unzip -q /tmp/gestion_deuda_source.zip -d /app && test -f /app/pom.xml
 COPY login.jsp /app/src/main/webapp/login.jsp
+COPY index.jsp /app/src/main/webapp/index.jsp
 RUN mvn -B -DskipTests package
 
 FROM tomcat:10.1-jdk21-temurin
