@@ -4,6 +4,7 @@ String error=(String)request.getAttribute("error");
 String mensaje=(String)request.getAttribute("mensaje");
 boolean demoMode=Boolean.parseBoolean(System.getenv().getOrDefault("DEMO_MODE","false"));
 String activeTab=request.getAttribute("activeTab")!=null?String.valueOf(request.getAttribute("activeTab")):(request.getParameter("tab")!=null?request.getParameter("tab"):"login");
+boolean registerTab="register".equals(activeTab);
 %>
 <!DOCTYPE html><html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -59,15 +60,15 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 78% 12%,#e6e
 </style></head><body><div class="page">
 <aside class="visual"><div class="brand"><span class="mark">⬡</span>Gestión de Deudas</div><div class="copy"><div class="eyebrow">CONTROL CLARO. DECISIONES MEJORES.</div><h1>Tu gestión financiera, en orden.</h1><p>Centraliza clientes, organiza compromisos y mantén el seguimiento de cada pago desde un solo lugar.</p><div class="feature"><span>✓</span>Información organizada y fácil de consultar</div><div class="feature"><span>↗</span>Seguimiento de cuotas y pagos</div><div class="feature"><span>⌁</span>Acceso sencillo desde cualquier dispositivo</div></div></aside>
 <main class="main"><section class="auth"><div class="welcome"><h2>Bienvenido</h2><p>Ingresa a tu cuenta para continuar.</p></div><div class="card-auth">
-<div class="tabs" role="tablist"><a id="tab-login" class="${activeTab.equals("register")?"":"active"}" href="login.jsp?tab=login">Iniciar sesión</a><a id="tab-register" class="${activeTab.equals("register")?"active":""}" href="login.jsp?tab=register">Crear cuenta</a></div>
+<div class="tabs" role="tablist"><a id="tab-login" class="<%= registerTab ? "" : "active" %>" href="login.jsp?tab=login">Iniciar sesión</a><a id="tab-register" class="<%= registerTab ? "active" : "" %>" href="login.jsp?tab=register">Crear cuenta</a></div>
 ${error==null?"":"<div class='alert alert-danger' role='alert'>"+error+"</div>"}
 ${mensaje==null?"":"<div class='alert alert-success' role='status'>"+mensaje+"</div>"}
-<div id="login-panel" class="${activeTab.equals("register")?"hidden":""}"><form method="post" action="login" autocomplete="on">
+<div id="login-panel" class="<%= registerTab ? "hidden" : "" %>"><form method="post" action="login" autocomplete="on">
 <div class="field"><label for="username" class="form-label">Usuario</label><input id="username" type="text" name="username" class="form-control" placeholder="Escribe tu usuario" autocomplete="username" required></div>
 <div class="field"><label for="password" class="form-label">Contraseña</label><input id="password" type="password" name="password" class="form-control" placeholder="Escribe tu contraseña" autocomplete="current-password" required><button type="button" class="toggle" data-toggle-password="password">Mostrar</button></div>
 <% if (!demoMode) { %><div class="captcha"><div class="g-recaptcha" data-sitekey="<%= System.getenv().getOrDefault("RECAPTCHA_SITE_KEY", "") %>"></div></div><% } %>
 <button class="submit w-100" type="submit">Entrar a mi cuenta →</button></form><p class="hint">Tu sesión está protegida. No compartas tus credenciales.</p></div>
-<div id="register-panel" class="${activeTab.equals("register")?"":"hidden"}"><form method="post" action="register" autocomplete="on">
+<div id="register-panel" class="<%= registerTab ? "" : "hidden" %>"><form method="post" action="register" autocomplete="on">
 <div class="field"><label class="form-label" for="nombre">Nombre completo</label><input id="nombre" type="text" name="nombre" class="form-control" placeholder="Tu nombre y apellido" required></div>
 <div class="field"><label class="form-label" for="dni">DNI</label><input id="dni" type="text" name="dni" class="form-control" maxlength="15" placeholder="Número de documento" required></div>
 <div class="field"><label class="form-label" for="direccion">Dirección (opcional)</label><input id="direccion" type="text" name="direccion" class="form-control" maxlength="200" placeholder="Dirección"></div>
