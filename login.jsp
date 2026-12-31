@@ -3,7 +3,7 @@
 String error=(String)request.getAttribute("error");
 String mensaje=(String)request.getAttribute("mensaje");
 boolean demoMode=Boolean.parseBoolean(System.getenv().getOrDefault("DEMO_MODE","false"));
-String activeTab=request.getAttribute("activeTab")==null?"login":String.valueOf(request.getAttribute("activeTab"));
+String activeTab=request.getAttribute("activeTab")!=null?String.valueOf(request.getAttribute("activeTab")):(request.getParameter("tab")!=null?request.getParameter("tab"):"login");
 %>
 <!DOCTYPE html><html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -35,9 +35,9 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 78% 12%,#e6e
 .welcome p{color:#7b8799;margin:0;font-size:14px}
 .card-auth{background:#fff;border:1px solid #e8edf5;border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 24px 70px #1a31551a,0 3px 10px #1a315508}
 .tabs{display:flex;background:#f1f4f9;border:1px solid #edf1f7;border-radius:14px;padding:5px;gap:5px;margin-bottom:26px}
-.tabs button{flex:1;min-height:44px;border:0;background:transparent;color:#748197;border-radius:10px;padding:11px 8px;font-weight:700;font-size:13px;transition:background .18s,color .18s,box-shadow .18s}
-.tabs button:hover{color:#3154bd}
-.tabs button.active{background:#fff;color:#244bb7;box-shadow:0 3px 12px #1a315514}
+.tabs button,.tabs a{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;border:0;background:transparent;color:#748197;border-radius:10px;padding:11px 8px;font-weight:700;font-size:13px;transition:background .18s,color .18s,box-shadow .18s}
+.tabs button:hover,.tabs a:hover{color:#3154bd}
+.tabs button.active,.tabs a.active{background:#fff;color:#244bb7;box-shadow:0 3px 12px #1a315514}
 .field{position:relative;margin-bottom:18px}
 .field label{font-size:13px;font-weight:700;color:#35445a;margin-bottom:8px}
 .field input{height:51px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;background:#fbfcfe;transition:border-color .18s,box-shadow .18s,background .18s}
@@ -59,7 +59,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 78% 12%,#e6e
 </style></head><body><div class="page">
 <aside class="visual"><div class="brand"><span class="mark">⬡</span>Gestión de Deudas</div><div class="copy"><div class="eyebrow">CONTROL CLARO. DECISIONES MEJORES.</div><h1>Tu gestión financiera, en orden.</h1><p>Centraliza clientes, organiza compromisos y mantén el seguimiento de cada pago desde un solo lugar.</p><div class="feature"><span>✓</span>Información organizada y fácil de consultar</div><div class="feature"><span>↗</span>Seguimiento de cuotas y pagos</div><div class="feature"><span>⌁</span>Acceso sencillo desde cualquier dispositivo</div></div></aside>
 <main class="main"><section class="auth"><div class="welcome"><h2>Bienvenido</h2><p>Ingresa a tu cuenta para continuar.</p></div><div class="card-auth">
-<div class="tabs" role="tablist"><button type="button" id="tab-login" class="${activeTab.equals("register")?"":"active"}" data-tab="login">Iniciar sesión</button><button type="button" id="tab-register" class="${activeTab.equals("register")?"active":""}" data-tab="register">Crear cuenta</button></div>
+<div class="tabs" role="tablist"><a id="tab-login" class="${activeTab.equals("register")?"":"active"}" href="login.jsp?tab=login">Iniciar sesión</a><a id="tab-register" class="${activeTab.equals("register")?"active":""}" href="login.jsp?tab=register">Crear cuenta</a></div>
 ${error==null?"":"<div class='alert alert-danger' role='alert'>"+error+"</div>"}
 ${mensaje==null?"":"<div class='alert alert-success' role='status'>"+mensaje+"</div>"}
 <div id="login-panel" class="${activeTab.equals("register")?"hidden":""}"><form method="post" action="login" autocomplete="on">
